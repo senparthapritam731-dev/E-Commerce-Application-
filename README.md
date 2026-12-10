@@ -1,16 +1,35 @@
-# React + Vite
+# E-Commerce Application
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React e-commerce storefront built with **Vite** and **Redux Toolkit** featuring Fake Store API integration with fallback catalog support, normalized product entities (`createEntityAdapter`), memoized selectors (`createSelector`), shopping cart pricing calculations, simulated authentication with protected order history, custom middleware, and `localStorage` persistence.
 
-Currently, two official plugins are available:
+## Live Demo & Repository
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Live Deployment:** [https://e-commerce-application-ten-ruby.vercel.app/](https://e-commerce-application-ten-ruby.vercel.app/)
+- **GitHub Repository:** [https://github.com/senparthapritam731-dev/E-Commerce-Application-](https://github.com/senparthapritam731-dev/E-Commerce-Application-)
 
-## React Compiler
+## Key Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Redux Toolkit State Architecture**: Uses `configureStore`, `createSlice`, `createAsyncThunk` (`fetchProducts` and `placeOrderThunk`), `extraReducers` for async request states (`idle`, `loading`, `succeeded`, `failed`), `createEntityAdapter` for normalized products, and `createSelector` for memoized filtering, sorting, and cart totals.
+- **Catalog Search, Category Filter & Sorting**: Search products by keyword, filter by category, sort by featured/price/rating, and inspect full product details in a modal.
+- **Shopping Cart & Pricing Breakdown**: Add items, increment/decrement quantities, remove items, apply promo codes (`SAVE10` or `VIP20`), and calculate subtotal, discounts, 8% tax, and final total.
+- **Simulated Authentication, Protected View & Checkout**: Sign in or out, access the protected **Orders & Account** view, complete checkout to generate an order confirmation, and browse order history.
+- **Custom Middleware & Persistence**: Includes custom action telemetry and `localStorage` persistence middleware (`rtk_ecommerce_state_v1`) to preserve cart items, promo state, session data, and orders across refreshes.
 
-## Expanding the ESLint configuration
+## Project Structure
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```text
+src/
+├── components/
+│   ├── CartCheckoutPanel.jsx
+│   ├── ProductCard.jsx
+│   └── ProductModal.jsx
+├── data/
+│   └── fallbackProducts.js
+├── store/
+│   ├── authOrdersSlice.js
+│   ├── cartSlice.js
+│   ├── productsSlice.js
+│   └── store.js
+├── App.jsx
+├── index.css
+└── main.jsx
